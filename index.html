@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notes">
+<title>Notes</title>
+<style>
+:root{--bg:#0a0a24;--card:#15153d;--card2:#1e1e52;--p:#7c3aed;--b:#3b82f6;--t:#eef0ff;--m:#8d93c4;--gold:#f5b942}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+.scr{display:none;height:100%;max-width:480px;margin:auto;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.scr.on{display:flex}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+/* notes disguise */
+#notes header{padding:18px 20px 8px}
+#nt{font-size:34px;font-weight:800;letter-spacing:-.5px;display:inline-block}
+.search{margin:6px 20px 0;background:var(--card);border-radius:12px;padding:10px 14px;color:var(--m);font-size:15px}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--m);gap:10px}
+.pad{width:64px;height:76px;border-radius:14px;background:linear-gradient(160deg,var(--gold),#e08a1e);position:relative;box-shadow:0 0 28px #f5b94244}
+.pad:after{content:"";position:absolute;left:12px;right:12px;top:22px;height:30px;background:repeating-linear-gradient(#0003 0 2px,transparent 2px 10px)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;border-top:1px solid #ffffff14}
+.bar button{width:44px;height:44px;border-radius:12px;font-size:22px}
+/* lock */
+#lock{align-items:center;justify-content:center;gap:14px;text-align:center}
+#lock h2{margin:0;font-size:22px}
+#hint{color:var(--m);min-height:20px;font-size:14px}
+.dots{display:flex;gap:14px;margin:6px 0 10px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--p)}
+.dots i.f{background:var(--p);box-shadow:0 0 10px var(--p)}
+.keys{display:grid;grid-template-columns:repeat(3,68px);gap:14px}
+.keys button{height:68px;border-radius:50%;background:var(--card2);font-size:24px;border:1px solid #7c3aed55}
+.keys button:active{background:var(--p)}
+.link{color:var(--b);font-size:15px;padding:8px}
+/* chat */
+#chat header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid #ffffff14}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--b));display:grid;place-items:center;font-weight:700}
+.who{flex:1}.who b{display:block}.who small{color:#4ade80;font-size:12px}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:8px 12px;border-radius:16px;align-self:flex-end;background:linear-gradient(135deg,var(--p),#5b34e0);overflow-wrap:anywhere}
+.meta{font-size:11px;opacity:.75;margin-top:3px;text-align:right}
+.acts{display:none;gap:12px;margin-top:6px;justify-content:flex-end;font-size:13px}
+.msg.sel .acts{display:flex}
+.hintline{text-align:center;color:var(--m);font-size:13px;margin:auto}
+form{display:flex;gap:8px;padding:10px 12px;background:var(--card);align-items:center}
+form input[type=text]{flex:1;min-width:0;padding:11px 14px;border-radius:22px;border:1px solid #ffffff22;background:var(--bg);color:var(--t);font:inherit}
+select{background:var(--bg);color:var(--t);border:1px solid #ffffff22;border-radius:12px;padding:9px 6px;font:inherit;font-size:13px}
+.send{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--b));font-size:18px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--card2);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- 1. Disguise: looks like an empty Notes app -->
+<section id="notes" class="scr on">
+  <header><span id="nt" role="button" tabindex="0">Notes</span></header>
+  <div class="search">Search</div>
+  <div class="empty"><div class="pad"></div><div>No notes yet</div><small>Tap the pencil to write one</small></div>
+  <div class="bar">
+    <button id="nf" aria-label="Folders">&#128193;</button>
+    <button id="nc" aria-label="New note">&#9998;</button>
+  </div>
+</section>
+
+<!-- 2. Lock: PIN + fingerprint -->
+<section id="lock" class="scr">
+  <h2 id="lt">Enter PIN</h2>
+  <div id="hint"></div>
+  <div class="dots" id="dots"></div>
+  <div class="keys" id="keys"></div>
+  <button class="link" id="bio" hidden>Use fingerprint</button>
+  <button class="link" id="enroll" hidden>Enable fingerprint</button>
+  <button class="link" id="back">Close</button>
+</section>
+
+<!-- 3. Chat -->
+<section id="chat" class="scr">
+  <header>
+    <div class="av">F</div>
+    <div class="who"><b>My Friend</b><small>Online</small></div>
+    <button class="link" id="lockbtn">Lock</button>
+  </header>
+  <div id="msgs"></div>
+  <form id="f" autocomplete="off">
+    <select id="tm" aria-label="Message timer">
+      <option value="0">No timer</option>
+      <option value="1">1 hour</option>
+      <option value="6">6 hours</option>
+      <option value="12">12 hours</option>
+      <option value="c">Custom</option>
+    </select>
+    <input type="text" id="in" placeholder="Type a message" aria-label="Message">
+    <button class="send" aria-label="Send">&#10148;</button>
+  </form>
+</section>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)};
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- Secret 3-step sequence: title, folder, pencil ---------- */
+const SEQ=['t','f','c'];let step=0;
+const tap=k=>{step=(k===SEQ[step])?step+1:(k===SEQ[0]?1:0);if(step===SEQ.length){step=0;openLock()}};
+$('nt').onclick=()=>tap('t');$('nf').onclick=()=>tap('f');$('nc').onclick=()=>tap('c');
+
+/* ---------- PIN ---------- */
+let buf='',first='',mode='enter';
+const hash=async p=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('notes:'+p));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+for(let i=0;i<4;i++)$('dots').appendChild(document.createElement('i'));
+[1,2,3,4,5,6,7,8,9,'',0,'\u232B'].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k==='')b.style.visibility='hidden';b.onclick=()=>key(k);$('keys').appendChild(b)});
+const paint=()=>[...$('dots').children].forEach((d,i)=>d.classList.toggle('f',i<buf.length));
+function openLock(){buf='';first='';mode=store.get('pin')?'enter':'set';$('lt').textContent=mode==='set'?'Create a PIN':'Enter PIN';$('hint').textContent=mode==='set'?'Choose 4 digits':'';$('bio').hidden=!store.get('cred');$('enroll').hidden=!!store.get('cred')||mode==='set';paint();show('lock')}
+async function key(k){
+  if(k==='\u232B')buf=buf.slice(0,-1);else if(buf.length<4)buf+=k;
+  paint();if(buf.length<4)return;
+  const h=await hash(buf);buf='';
+  if(mode==='set'){first=h;mode='confirm';$('lt').textContent='Confirm PIN';$('hint').textContent='';}
+  else if(mode==='confirm'){if(h===first){store.set('pin',h);openChat();toast('PIN saved')}else{mode='set';$('lt').textContent='Create a PIN';$('hint').textContent='PINs did not match. Try again.'}}
+  else if(h===store.get('pin'))openChat();
+  else{$('hint').textContent='Wrong PIN'}
+  paint();
+}
+$('back').onclick=lock;
+
+/* ---------- Fingerprint (WebAuthn, needs https) ---------- */
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+$('enroll').onclick=async()=>{try{
+  const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Notes'},user:{id:rnd(16),name:'me',displayName:'me'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+  store.set('cred',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));$('enroll').hidden=true;$('bio').hidden=false;toast('Fingerprint enabled');
+}catch(e){toast('Fingerprint is not available on this device')}};
+$('bio').onclick=async()=>{try{
+  const id=Uint8Array.from(atob(store.get('cred')),x=>x.charCodeAt(0));
+  await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000}});openChat();
+}catch(e){toast('Fingerprint failed. Use your PIN.')}};
+
+/* ---------- Chat (local demo; Firebase comes in phase 2) ---------- */
+let msgs=[],day=new Date().toDateString();
+const fmt=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function render(){
+  const box=$('msgs');box.textContent='';
+  if(!msgs.length){const h=document.createElement('div');h.className='hintline';h.textContent='No messages. Say hello.';box.appendChild(h);return}
+  msgs.forEach(m=>{
+    const d=document.createElement('div');d.className='msg'+(m.sel?' sel':'');
+    const tx=document.createElement('div');tx.textContent=m.text;
+    const mt=document.createElement('div');mt.className='meta';mt.textContent=fmt(m.ts)+(m.exp?' \u23F1':'')+' \u2713\u2713';
+    const ac=document.createElement('div');ac.className='acts';
+    [['Copy',()=>{navigator.clipboard&&navigator.clipboard.writeText(m.text);toast('Copied')}],['Delete',()=>{msgs=msgs.filter(x=>x!==m);render()}]].forEach(([n,f])=>{const b=document.createElement('button');b.textContent=n;b.onclick=e=>{e.stopPropagation();f()};ac.appendChild(b)});
+    d.onclick=()=>{m.sel=!m.sel;render()};
+    d.append(tx,mt,ac);box.appendChild(d);
+  });
+  box.scrollTop=box.scrollHeight;
+}
+$('f').onsubmit=e=>{
+  e.preventDefault();const v=$('in').value.trim();if(!v)return;
+  let h=$('tm').value;if(h==='c'){h=parseFloat(prompt('Delete after how many minutes?','30'))/60;if(!(h>0)){return}}
+  h=+h;msgs.push({text:v,ts:Date.now(),exp:h?Date.now()+h*3600000:0});
+  $('in').value='';$('tm').value='0';render();
+};
+function openChat(){show('chat');render();arm()}
+function lock(){msgs=[];$('msgs').textContent='';step=0;show('notes')}
+$('lockbtn').onclick=lock;
+
+/* ---------- Timers, midnight wipe, auto-lock ---------- */
+setInterval(()=>{
+  const n=Date.now(),t=new Date().toDateString();
+  if(t!==day){day=t;msgs=[];render()}                       // 12:00 AM wipe
+  const k=msgs.length;msgs=msgs.filter(m=>!m.exp||m.exp>n); // timed messages
+  if(k!==msgs.length)render();
+},1000);
+let idle;
+function arm(){clearTimeout(idle);idle=setTimeout(()=>{if($('chat').classList.contains('on')||$('lock').classList.contains('on'))lock()},60000)}
+['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,arm));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lock()});
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
