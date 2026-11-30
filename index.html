@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0a0a24">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -10,11 +10,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Notes">
+<link href="https://fonts.googleapis.com/css2?family=Kalam&display=swap" rel="stylesheet">
 <title>Notes</title>
 <style>
 :root{--bg:#0a0a24;--card:#15153d;--card2:#1e1e52;--p:#7c3aed;--b:#3b82f6;--t:#eef0ff;--m:#8d93c4;--gold:#f5b942}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
+body{position:fixed;left:0;right:0;top:var(--vt,0px);height:var(--vh,100%)}
 body{background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 .scr{display:none;height:100%;max-width:520px;margin:auto;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .scr.on{display:flex}
@@ -113,6 +115,61 @@ audio{max-width:100%;height:38px}
 #ned .fld{max-width:none;margin:0 16px 10px;width:auto}
 #nbd{flex:1;resize:none}
 [hidden]{display:none!important}
+#ss{white-space:pre-wrap;word-break:break-all}
+
+/* ---------- Notebook theme for the chat ---------- */
+#chat{background:#fff;color:#1b1b3a}
+#chat header{background:#fff;color:#1b1b3a;box-shadow:0 2px 8px #0003;border-bottom:0;position:relative;z-index:2}
+.back{font-size:26px;padding:2px 8px;color:#1b1b3a}
+#chat .who b{font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:21px;font-weight:400}
+#chat .who small{color:#667}
+#chat .who small.on{color:#16a34a}
+#chat .who small.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:5px}
+#chat #msgs{background-color:#fff;background-image:linear-gradient(90deg,transparent 42px,#f3a6b8 42px,#f3a6b8 44px,transparent 44px),repeating-linear-gradient(#fff 0 31px,#c5d5f2 31px 32px);background-attachment:local;padding:0 14px 0 56px;gap:0}
+#chat .msg{background:none;box-shadow:none;border-radius:0;padding:0;max-width:80%;font-family:Kalam,'Segoe Print','Bradley Hand',cursive;font-size:22px;line-height:32px;color:#1a237e}
+#chat .msg.th{color:#1f2933}
+#chat .msg.me{text-align:right}
+#chat .msg.sel{background:#fff6bf}
+#chat .meta{font-size:14px;line-height:32px;opacity:.7;font-style:italic}
+#chat .msg.th .meta{text-align:left}
+#chat .q{color:#555;font-size:16px;line-height:22px;margin:4px 0}
+#chat .vb{background:#eef1ff;color:#1a237e}
+#chat .menu{border-top:1px dashed #b8c4e8;color:#4b32c3;font-family:system-ui,sans-serif;line-height:22px;padding:6px 0}
+#chat .hintline{color:#8a93b8;font-family:Kalam,cursive;font-size:18px}
+#chat #bar{background:#eef1ff;color:#1b1b3a}
+#chat #emo{background:#fff;border-top:1px solid #dfe5f7}
+#chat form{background:#fff;border-top:1px solid #c9d3ee}
+#chat form input[type=text]{background:#fff;border:0;border-radius:0;color:#1b1b3a;font-family:Kalam,'Segoe Print',cursive;font-size:20px}
+#chat #tabs{background:#fff;border-top:1px solid #c9d3ee}
+#chat #tabs button{color:#778}
+#chat #tabs button.on{color:#5b34e0;text-shadow:none}
+#chat .card{background:#fff;border-color:#c9d3ee;box-shadow:0 1px 6px #0001;color:#1b1b3a}
+#chat .gr{color:#667}
+.kb #tabs{display:none}
+/* ---------- Voice recording bar ---------- */
+#rb{display:none;align-items:center;gap:10px;padding:8px 14px;background:#fff0f0;color:#b91c1c;font-size:14px;border-top:1px solid #f3c4c4}
+#rb.on{display:flex}
+.rdot{width:12px;height:12px;border-radius:50%;background:#ef4444;animation:pulse 1s infinite}
+.wv{display:flex;align-items:center;gap:3px;height:30px;flex:1}
+.wv i{width:4px;height:6px;border-radius:2px;background:#ef4444;animation:wave .9s ease-in-out infinite}
+#mic.rec{background:#ef4444;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.8)}}
+@keyframes wave{50%{height:26px}}
+@media (prefers-reduced-motion:reduce){.rdot,.wv i,#mic.rec{animation:none}}
+/* ---------- WhatsApp-style selection bar, privacy mode ---------- */
+.msg{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sb{display:none;flex-direction:column;background:#fff;box-shadow:0 2px 8px #0003;position:relative;z-index:3;color:#1b1b3a}
+#chat.selmode #sb{display:flex}
+#chat.selmode header{display:none}
+#sb .sbr{display:flex;align-items:center;gap:4px;padding:8px 10px}
+#sb .sp{flex:1}
+#sb .sbr button{font-size:22px;width:42px;height:42px;border-radius:50%}
+#sb .sbr button:active{background:#e8e8f8}
+#sb .sre{display:flex;gap:10px;padding:2px 14px 10px}
+#sb .sre button{font-size:24px;width:44px;height:44px;border-radius:50%;background:#f1f1fb}
+#pvn{display:none;background:#ede9fe;color:#5b34e0;font-size:13px;text-align:center;padding:4px}
+#chat.priv #pvn{display:block}
+.fw{font-size:13px;opacity:.65;font-style:italic;line-height:20px}
 </style>
 </head>
 <body>
@@ -135,46 +192,25 @@ audio{max-width:100%;height:38px}
 </section>
 
 <section id="lock" class="scr">
-  <div class="pad" style="width:48px;height:58px"><span class="bdg">1</span></div><h2>Notes Chat</h2><div class="or">Secure Your Chat</div><button type="button" class="fpc" id="fp" aria-label="Fingerprint unlock"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v2"/><path d="M12 6a4 4 0 0 0-4 4v3a6 6 0 0 0 1 3"/><path d="M12 9a1 1 0 0 0-1 1v4a9 9 0 0 0 2 5"/><path d="M16 10v3a12 12 0 0 1-1 5"/><path d="M19 11v1a15 15 0 0 1-1 6"/></svg></button><div class="or">Scan your fingerprint &middot; OR</div><h3 id="lt" style="margin:0;font-size:16px">Enter PIN</h3>
-  <div id="hint"></div>
-  <div class="dots" id="dots"></div>
-  <div class="keys" id="keys"></div>
-  <button class="link" id="bio" hidden>Use fingerprint</button>
-  <button class="link" id="enroll" hidden>Enable fingerprint</button>
+  <div class="pad" style="width:48px;height:58px"><span class="bdg">1</span></div><h2>Notes Chat</h2><div class="or">Secure Your Chat</div>
+  <button type="button" class="fpc" id="fp" aria-label="Unlock"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 3a7 7 0 0 0-7 7v2"/><path d="M12 6a4 4 0 0 0-4 4v3a6 6 0 0 0 1 3"/><path d="M12 9a1 1 0 0 0-1 1v4a9 9 0 0 0 2 5"/><path d="M16 10v3a12 12 0 0 1-1 5"/><path d="M19 11v1a15 15 0 0 1-1 6"/></svg></button>
+  <div class="or" id="fpt">Tap to unlock with your fingerprint or phone lock</div>
   <button class="link" id="back">Close</button>
-</section>
-
-<section id="login" class="scr">
-  <h2>Sign in</h2>
-  <input class="fld" id="em" type="email" placeholder="Email" autocomplete="username" aria-label="Email">
-  <input class="fld" id="pw" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
-  <div id="lerr"></div>
-  <button class="go" id="lgo">Sign in</button>
-  <button class="link" id="lback">Close</button>
-</section>
-
-<section id="fake" class="scr">
-  <header><div class="av">F</div><div class="who"><b>My Friend</b><small>Offline</small></div></header>
-  <div class="fp on" id="f-chats"><div class="empty"><div class="bub">&#128172;</div><b>No Chats Yet</b><small>Start a conversation with your friend</small></div><button class="fab" id="fab" aria-label="New chat">&#9998;</button></div>
-  <div class="fp" id="f-media"><div class="empty"><b>No media yet</b><small>Photos and videos you share will appear here</small></div></div>
-  <div class="fp" id="f-sett">
-    <div class="card"><b>Notifications</b><br><small>Off</small></div>
-    <div class="card"><b>Theme</b><br><small>Dark</small></div>
-    <div class="card"><b>About</b><br><small>Notes Chat 1.0</small></div>
-    <div class="card"><button class="go" id="fk">Lock</button></div>
-  </div>
-  <nav id="ftabs"><button class="on" data-t="chats"><b>&#128172;</b>Chats</button><button data-t="media"><b>&#128444;</b>Media</button><button data-t="sett"><b>&#9881;</b>Settings</button></nav>
 </section>
 
 <section id="chat" class="scr" data-t="chats">
   <header>
-    <div class="av" id="avt">F</div>
+    <button class="back" id="lockbtn" aria-label="Lock and go back">&#8592;</button><div class="av" id="avt">F</div>
     <div class="who"><b id="nm">My Friend</b><small id="st"></small></div>
-    <button class="link" id="cb" aria-label="Audio call">&#128222;</button><button class="link" id="lockbtn">Lock</button>
+    <button class="link" id="pv" aria-label="Privacy mode">&#128065;</button><button class="link" id="cb" aria-label="Audio call">&#128222;</button>
   </header>
+  <div id="sb"><div class="sbr"><button id="sx" aria-label="Cancel">&#10005;</button><span class="sp"></span><button id="sa1" aria-label="Reply">&#8617;</button><button id="sa2" aria-label="Copy">&#128203;</button><button id="sa3" aria-label="Forward">&#10150;</button><button id="sa4" aria-label="Edit">&#9998;</button><button id="sa5" aria-label="Delete">&#128465;</button></div>
+  <div class="sre"><button data-e="&#128077;">&#128077;</button><button data-e="&#10084;&#65039;">&#10084;&#65039;</button><button data-e="&#128514;">&#128514;</button><button data-e="&#128558;">&#128558;</button><button data-e="&#128591;">&#128591;</button></div></div>
+  <div id="pvn">Privacy mode: only messages from the last 10 seconds are visible</div>
   <div id="msgs" class="cp"></div>
   <div id="bar" class="cp"><span id="bt"></span><button class="link" id="bx" aria-label="Cancel">&#10005;</button></div>
   <div id="emo" class="cp"></div>
+  <div id="rb" class="cp"><i class="rdot"></i><b id="rt2">0:00</b><span class="wv" id="wv"></span><span>Tap the mic to send</span><button type="button" id="rx" class="link" aria-label="Cancel recording">&#10005;</button></div>
   <form id="f" class="cp" autocomplete="off">
     <button type="button" class="ic" id="eb" aria-label="Emoji">&#128512;</button>
     <button type="button" class="ic" id="pb" aria-label="Send image">&#128206;</button>
@@ -190,9 +226,9 @@ audio{max-width:100%;height:38px}
   <div id="media" class="pn"><div class="gr" id="gr"></div></div>
   <div id="sett" class="pn">
     <div class="card"><b id="sp"></b><br><small id="ss"></small></div>
-    <div class="card"><b>Security</b><button class="go" id="s1">Enable fingerprint</button><button class="go" id="s5">Enable notifications</button><button class="go" id="s2">Change PIN</button></div>
+    <div class="card"><b>Security</b><button class="go" id="s5">Enable notifications</button></div>
     <div class="card"><b>Auto delete</b><br><small>All chats are deleted every day at 12:00 AM. Timed messages are deleted when their timer ends.</small></div>
-    <div class="card"><button class="go" id="s3">Lock now</button><button class="go" id="s4">Sign out</button></div>
+    <div class="card"><button class="go" id="s3">Lock now</button></div>
   </div>
   <nav id="tabs"><button class="on" data-t="chats"><b>&#128172;</b>Chats</button><button data-t="media"><b>&#128444;</b>Media</button><button data-t="sett"><b>&#9881;</b>Settings</button></nav>
 </section>
@@ -231,45 +267,40 @@ $('nt').addEventListener('pointerdown',()=>{lp=setTimeout(openLock,700)});
 ['pointerup','pointerleave','pointercancel'].forEach(e=>$('nt').addEventListener(e,()=>clearTimeout(lp)));
 $('nt').addEventListener('contextmenu',e=>e.preventDefault());
 
-/* ---------- PIN ---------- */
-let buf='',first='',mode='enter';
-const hash=async p=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('notes:'+p));return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')};
-for(let i=0;i<4;i++)$('dots').appendChild(document.createElement('i'));
-[1,2,3,4,5,6,7,8,9,'',0,'\u232B'].forEach(k=>{const b=document.createElement('button');b.textContent=k;if(k==='')b.style.visibility='hidden';b.onclick=()=>key(k);$('keys').appendChild(b)});
-const paint=()=>[...$('dots').children].forEach((d,i)=>d.classList.toggle('f',i<buf.length));
-function openLock(){buf='';first='';mode=store.get('pin')?'enter':'set';$('lt').textContent=mode==='set'?'Create a PIN':'Enter PIN';$('hint').textContent=mode==='set'?'Choose 4 digits':'';$('bio').hidden=!store.get('cred');$('enroll').hidden=!!store.get('cred')||mode==='set';paint();show('lock')}
-async function key(k){
-  if(k==='\u232B')buf=buf.slice(0,-1);else if(buf.length<4)buf+=k;
-  paint();if(buf.length<4)return;
-  const h=await hash(buf);buf='';
-  if(mode==='set'){first=h;mode='confirm';$('lt').textContent='Confirm PIN';$('hint').textContent=''}
-  else if(mode==='confirm'){if(h===first){store.set('pin',h);toast('PIN saved');enter()}else{mode='set';$('lt').textContent='Create a PIN';$('hint').textContent='PINs did not match. Try again.'}}
-  else if(h===store.get('pin'))enter();
-  else $('hint').textContent='Wrong PIN';
-  paint();
-}
-$('back').onclick=lock;$('lback').onclick=lock;
-
-/* ---------- Fingerprint (WebAuthn, needs https) ---------- */
+/* ---------- Unlock with the phone's own fingerprint, or its screen-lock PIN (WebAuthn, needs https) ---------- */
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
-$('enroll').onclick=async()=>{try{
-  const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Notes'},user:{id:rnd(16),name:'me',displayName:'me'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
-  store.set('cred',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));$('enroll').hidden=true;$('bio').hidden=false;toast('Fingerprint enabled');
-}catch(e){toast('Fingerprint is not available on this device')}};
-$('bio').onclick=async()=>{try{
-  const id=Uint8Array.from(atob(store.get('cred')),x=>x.charCodeAt(0));
-  await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000}});enter();
-}catch(e){toast('Fingerprint failed. Use your PIN.')}};
+let unlocking=false,fails=0;
+async function unlock(){
+  if(unlocking)return;unlocking=true;
+  try{
+    if(!window.PublicKeyCredential||!navigator.credentials)throw new Error('nowebauthn');
+    const cid=store.get('cred');
+    if(cid){
+      const id=Uint8Array.from(atob(cid),x=>x.charCodeAt(0));
+      await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000}});
+    }else{
+      const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Notes'},user:{id:rnd(16),name:'me',displayName:'me'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+      store.set('cred',btoa(String.fromCharCode(...new Uint8Array(c.rawId))));
+    }
+    unlocking=false;fails=0;enter();
+  }catch(e){
+    unlocking=false;fails++;
+    if(store.get('cred')&&fails>=3&&confirm('Unlock keeps failing. Set it up again?')){store.set('cred','');fails=0}
+    toast('Could not unlock. Make sure your phone has a screen lock, then tap the circle.');
+  }
+}
+function openLock(){show('lock');setTimeout(unlock,350)}
+$('fp').onclick=unlock;$('back').onclick=lock;
 
 /* ---------- Login + enter ---------- */
 let me=null,unsub=[],msgs=[],peer={},sel=null,reply=null,editing=null,hb,tyT,lastTy=0;
 async function openReal(){
   if(!fb){toast('Add your Firebase config first');return lock()}
-  const u=await ready||fb.a.currentUser;
-  if(!u){$('lerr').textContent='';show('login');return}
+  let u=await ready||fb.a.currentUser;
+  if(!u){try{u=(await fb.a.signInAnonymously()).user}catch(e){toast('Turn on Anonymous sign-in in Firebase');return lock()}}
   me=u.uid;show('chat');start();arm();
 }
-$('lgo').onclick=async()=>{try{await fb.a.signInWithEmailAndPassword($('em').value.trim(),$('pw').value);$('pw').value='';ready=Promise.resolve(fb.a.currentUser);openReal()}catch(e){$('lerr').textContent='Sign in failed. Check email and password.'}};
+function denied(){const box=$('msgs');box.textContent='';const d=document.createElement('div');d.className='hintline';d.textContent='This phone is not allowed yet. Copy this ID into the Firestore rules:';const c=document.createElement('code');c.textContent=me;c.style.cssText='display:block;margin:12px;word-break:break-all;user-select:all';const b=document.createElement('button');b.className='go';b.textContent='Copy ID';b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(me);toast('Copied')};d.append(c,b);box.appendChild(d)}
 
 /* ---------- Realtime chat ---------- */
 let peerSub=null;
@@ -286,7 +317,7 @@ function ping(){if(!peerSub||!PS||!PS.url||PS.url==='PASTE')return;if(peer.onlin
 function start(){
   unsub.push(C().collection('push').onSnapshot(s=>{peerSub=null;s.docs.forEach(d=>{if(d.id!==me){try{peerSub=JSON.parse(d.data().s)}catch(e){}}})}));
   if(window.Notification&&Notification.permission==='granted')enableNotif(true);
-  unsub.push(C().collection('messages').orderBy('t').limit(300).onSnapshot(s=>{msgs=s.docs.map(d=>({id:d.id,...d.data()}));sweep();ack();render();if($('chat').dataset.t==='media')gal()},()=>toast('Cannot read messages. Check rules.')));
+  unsub.push(C().collection('messages').orderBy('t').limit(300).onSnapshot(s=>{msgs=s.docs.map(d=>({id:d.id,...d.data()}));sweep();ack();render();if($('chat').dataset.t==='media')gal()},()=>denied()));
   unsub.push(C().collection('presence').onSnapshot(s=>{peer={};s.docs.forEach(d=>{if(d.id!==me)peer=d.data()});head()}));
   unsub.push(CALL().onSnapshot(s=>onCall(s.data())));
   pres(true);hb=setInterval(()=>{pres(true);head()},20000);
@@ -305,36 +336,57 @@ function ack(){
   msgs.forEach(m=>{if(m.from===me)return;const u={};if(!m.dv)u.dv=true;if(!m.sn&&document.visibilityState==='visible')u.sn=true;if(Object.keys(u).length)M(m.id).update(u).catch(()=>{})});
 }
 function sweep(){const n=Date.now();msgs.filter(m=>m.x<=n).forEach(m=>{M(m.id).delete().catch(()=>{});delChunks(m)});const k=msgs.length;msgs=msgs.filter(m=>!(m.x<=n));return k!==msgs.length}
-setInterval(()=>{if(me&&sweep())render();if(me)head()},1000);
+setInterval(()=>{if(me&&sweep())render();else if(me&&priv&&visible().map(m=>m.id).join()!==psig)render();if(me)head()},1000);
 
-function menu(m,mine){
-  const d=document.createElement('div');d.className='menu';
-  const add=(l,f)=>{const b=document.createElement('button');b.textContent=l;b.onclick=e=>{e.stopPropagation();f()};d.appendChild(b)};
-  ['\u{1F44D}','\u2764\uFE0F','\u{1F602}','\u{1F62E}'].forEach(e=>add(e,()=>{M(m.id).update({['r.'+me]:(m.r&&m.r[me]===e)?firebase.firestore.FieldValue.delete():e}).catch(()=>{});sel=null}));
-  add('Reply',()=>{reply={id:m.id,tx:(m.text||'Photo').slice(0,60)};bar('Replying: '+reply.tx);sel=null;render();$('in').focus()});
-  if(m.text)add('Copy',()=>{navigator.clipboard&&navigator.clipboard.writeText(m.text);toast('Copied');sel=null;render()});
-  if(mine&&m.text)add('Edit',()=>{editing=m.id;$('in').value=m.text;bar('Editing message');sel=null;render();$('in').focus()});
-  if(mine)add('Delete',()=>{M(m.id).delete().catch(()=>toast('Delete failed'));delChunks(m);sel=null});
-  return d;
-}
+let hid=[],priv=store.get('priv')==='1',psig='',lpT=null,px=0,py=0;
+try{hid=JSON.parse(store.get('hid')||'[]')}catch(e){}
+const hide=id=>{hid.push(id);store.set('hid',JSON.stringify(hid.slice(-300)))};
+const visible=()=>msgs.filter(m=>!hid.includes(m.id)&&(!priv||Date.now()-m.t<10000));
 function render(){
+  const list=visible();psig=list.map(m=>m.id).join();
+  if(sel&&!list.some(m=>m.id===sel))sel=null;
+  $('chat').classList.toggle('selmode',!!sel);
   const box=$('msgs'),end=box.scrollTop+box.clientHeight>=box.scrollHeight-80;box.textContent='';
-  if(!msgs.length){const h=document.createElement('div');h.className='hintline';h.textContent='No messages yet. Say hello.';box.appendChild(h);return}
-  msgs.forEach(m=>{
-    const mine=m.from===me,d=document.createElement('div');d.className='msg '+(mine?'me':'th');
+  if(!list.length){const h=document.createElement('div');h.className='hintline';h.textContent=priv?'Privacy mode is on':'No messages yet. Say hello.';box.appendChild(h);return}
+  list.forEach(m=>{
+    const mine=m.from===me,d=document.createElement('div');d.className='msg '+(mine?'me':'th')+(sel===m.id?' sel':'');
+    if(m.fw){const f=document.createElement('div');f.className='fw';f.textContent='\u21AA Forwarded';d.appendChild(f)}
     if(m.rt){const q=document.createElement('div');q.className='q';q.textContent=m.rt.tx;d.appendChild(q)}
-    if(m.img){const i=document.createElement('img');i.src=m.img;i.alt='Photo';i.onclick=e=>{e.stopPropagation();$('lbi').src=m.img;$('lb').classList.add('on')};d.appendChild(i)}
-    if(m.vid){const b=document.createElement('button');b.className='vb';b.textContent='\u25B6 Video ('+(m.vid.sz/1048576).toFixed(1)+' MB)';b.onclick=e=>{e.stopPropagation();playVid(m)};d.appendChild(b)}
-    if(m.aud){const a=document.createElement('audio');a.controls=true;a.src=m.aud;a.onclick=e=>e.stopPropagation();d.appendChild(a)}
+    if(m.img){const i=document.createElement('img');i.src=m.img;i.alt='Photo';i.onclick=e=>{if(sel)return;e.stopPropagation();$('lbi').src=m.img;$('lb').classList.add('on')};d.appendChild(i)}
+    if(m.vid){const b=document.createElement('button');b.className='vb';b.textContent='\u25B6 Video ('+(m.vid.sz/1048576).toFixed(1)+' MB)';b.onclick=e=>{if(sel)return;e.stopPropagation();playVid(m)};d.appendChild(b)}
+    if(m.aud){const a=document.createElement('audio');a.controls=true;a.src=m.aud;d.appendChild(a)}
     if(m.text){const t=document.createElement('div');t.textContent=m.text;d.appendChild(t)}
     const rs=Object.values(m.r||{});if(rs.length){const r=document.createElement('div');r.className='rx';r.textContent=rs.join(' ');d.appendChild(r)}
     const mt=document.createElement('div');mt.className='meta';mt.textContent=fmt(m.t)+(m.ed?' \u00B7 edited':'')+(m.timed?' \u23F1':'');
-    if(mine){const k=document.createElement('span');k.textContent=' '+((m.sn||m.dv)?'\u2713\u2713':'\u2713');if(m.sn)k.style.color='#7dd3fc';mt.appendChild(k)}
-    d.appendChild(mt);if(sel===m.id)d.appendChild(menu(m,mine));
-    d.onclick=()=>{sel=sel===m.id?null:m.id;render()};box.appendChild(d);
+    if(mine){const k=document.createElement('span');k.textContent=' '+((m.sn||m.dv)?'\u2713\u2713':'\u2713');if(m.sn)k.style.color='#2563eb';mt.appendChild(k)}
+    d.appendChild(mt);
+    // long press = select (WhatsApp style); while something is selected, a tap selects/unselects
+    d.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>{sel=m.id;if(navigator.vibrate)navigator.vibrate(30);render()},450)});
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>d.addEventListener(ev,()=>clearTimeout(lpT)));
+    d.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-px)+Math.abs(e.clientY-py)>14)clearTimeout(lpT)});
+    d.addEventListener('contextmenu',e=>e.preventDefault());
+    d.onclick=()=>{if(sel){sel=sel===m.id?null:m.id;render()}};
+    box.appendChild(d);
   });
   if(end)box.scrollTop=box.scrollHeight;
 }
+const cur=()=>msgs.find(m=>m.id===sel);
+function fwd(m){if(m.vid)return toast('Videos cannot be forwarded');const xp=expiry(0),id=C().collection('messages').doc().id;
+  C().collection('messages').doc(id).set({from:me,text:m.text||'',img:m.img||null,aud:m.aud||null,t:Date.now(),x:xp,expireAt:new Date(xp),timed:false,rt:null,r:{},dv:false,sn:false,ed:false,fw:true}).then(()=>toast('Forwarded')).catch(()=>toast('Forward failed'));ping()}
+$('sx').onclick=()=>{sel=null;render()};
+$('sa1').onclick=()=>{const m=cur();if(!m)return;reply={id:m.id,tx:(m.text||(m.img?'Photo':m.aud?'Voice message':'Video')).slice(0,60)};bar('Replying: '+reply.tx);sel=null;render();$('in').focus()};
+$('sa2').onclick=()=>{const m=cur();if(m&&m.text){navigator.clipboard&&navigator.clipboard.writeText(m.text);toast('Copied')}else toast('Nothing to copy');sel=null;render()};
+$('sa3').onclick=()=>{const m=cur();if(m)fwd(m);sel=null;render()};
+$('sa4').onclick=()=>{const m=cur();if(!m)return;if(m.from!==me||!m.text)return toast('You can edit only your own text messages');editing=m.id;$('in').value=m.text;bar('Editing message');sel=null;render();$('in').focus()};
+$('sa5').onclick=()=>{const m=cur();if(!m)return;
+  if(m.from===me){if(confirm('Delete this message for everyone?')){M(m.id).delete().catch(()=>toast('Delete failed'));delChunks(m)}}
+  else if(confirm('Delete this message for you?'))hide(m.id);
+  sel=null;render()};
+document.querySelectorAll('#sb .sre button').forEach(b=>b.onclick=()=>{const m=cur();if(!m)return;const e=b.dataset.e;M(m.id).update({['r.'+me]:(m.r&&m.r[me]===e)?firebase.firestore.FieldValue.delete():e}).catch(()=>{});sel=null;render()});
+/* Privacy mode: only messages from the last 10 seconds are shown (this phone only) */
+function pvset(){$('chat').classList.toggle('priv',priv);$('pv').textContent=priv?'\u{1F512}':'\u{1F441}';$('pv').style.color=priv?'#5b34e0':''}
+$('pv').onclick=()=>{priv=!priv;store.set('priv',priv?'1':'0');sel=null;pvset();render();if($('chat').dataset.t==='media')gal();toast(priv?'Privacy mode on':'Privacy mode off')};
+pvset();
 
 /* ---------- Send, edit, reply, timers ---------- */
 const expiry=h=>{const n=new Date(),mid=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1).getTime();return Math.min(mid,h?Date.now()+h*36e5:mid)}; // always wiped at next 12:00 AM
@@ -367,14 +419,19 @@ const CH=393216;
 async function putChunks(id,f,xp){const u=new Uint8Array(await f.arrayBuffer());for(let i=0,k=0;i<u.length;i+=CH,k++){const p=u.subarray(i,i+CH);let b='';for(let j=0;j<p.length;j+=8192)b+=String.fromCharCode.apply(null,p.subarray(j,j+8192));await C().collection('chunks').doc(id+'_'+k).set({mid:id,i:k,d:btoa(b),expireAt:new Date(xp)})}}
 const delChunks=m=>{if(m.vid)for(let k=0;k<m.vid.n;k++)C().collection('chunks').doc(m.id+'_'+k).delete().catch(()=>{})};
 async function playVid(m){try{toast('Loading video\u2026');const q=await C().collection('chunks').where('mid','==',m.id).get();const parts=q.docs.map(d=>d.data()).sort((a,b)=>a.i-b.i).map(p=>Uint8Array.from(atob(p.d),c=>c.charCodeAt(0)));const v=$('lbv');v.src=URL.createObjectURL(new Blob(parts,{type:m.vid.ty}));$('lbi').hidden=true;v.hidden=false;$('lb').classList.add('on');v.play().catch(()=>{})}catch(e){toast('Video not available')}}
-let rec=null,rch=[],rt;
+let rec=null,rch=[],rt,rti,rsec=0,rcancel=false;
+for(let i=0;i<16;i++){const b=document.createElement('i');b.style.animationDelay=(-i*0.06)+'s';$('wv').appendChild(b)}
+const rstop=()=>{clearTimeout(rt);clearInterval(rti);$('rb').classList.remove('on');$('mic').classList.remove('rec')};
 $('mic').onclick=async()=>{
   if(rec){rec.stop();return}
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rch=[];rec=new MediaRecorder(st,{audioBitsPerSecond:16000});
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rch=[];rcancel=false;rec=new MediaRecorder(st,{audioBitsPerSecond:16000});
     rec.ondataavailable=e=>rch.push(e.data);
-    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearTimeout(rt);$('mic').style.color='';const bl=new Blob(rch,{type:rec.mimeType});rec=null;if(bl.size>600000)return toast('Voice message too long');const fr=new FileReader();fr.onload=()=>send('',null,{aud:fr.result});fr.readAsDataURL(bl)};
-    rec.start();$('mic').style.color='#ef4444';toast('Recording. Tap the mic again to send.');rt=setTimeout(()=>rec&&rec.stop(),60000)
+    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());rstop();const bl=new Blob(rch,{type:rec.mimeType});rec=null;if(rcancel){rcancel=false;return}if(bl.size>600000)return toast('Voice message too long');const fr=new FileReader();fr.onload=()=>send('',null,{aud:fr.result});fr.readAsDataURL(bl)};
+    rec.start();rsec=0;$('rt2').textContent='0:00';$('rb').classList.add('on');$('mic').classList.add('rec');
+    rti=setInterval(()=>{rsec++;$('rt2').textContent=Math.floor(rsec/60)+':'+String(rsec%60).padStart(2,'0')},1000);
+    rt=setTimeout(()=>rec&&rec.stop(),60000)
   }catch(e){toast('Microphone not allowed')}};
+$('rx').onclick=()=>{if(rec){rcancel=true;rec.stop()}};
 
 /* ---------- Audio call (WebRTC, signaling through Firestore) ---------- */
 let pc=null,ls=null,pend=[],iceU=null,incoming=null;
@@ -427,28 +484,25 @@ $('nc').onclick=()=>nopen(-1);$('nb').onclick=nclose;
 $('nd').onclick=()=>{if(ei>=0&&confirm('Delete this note?')){fn.splice(ei,1);ei=-1;$('ntl').value='';$('nbd').value='';nclose()}};
 nlist();
 
+/* ---------- Keep header at top and input above the keyboard ---------- */
+const vv=window.visualViewport;let maxH=innerHeight;
+function fit(){const h=vv?vv.height:innerHeight;maxH=Math.max(maxH,innerHeight,h);const r=document.documentElement.style;r.setProperty('--vh',h+'px');r.setProperty('--vt',(vv?vv.offsetTop:0)+'px');document.body.classList.toggle('kb',maxH-h>150);if(!vv||vv.offsetTop)window.scrollTo(0,0)}
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>{maxH=0;setTimeout(fit,300)});fit();
+$('in').addEventListener('focus',()=>setTimeout(()=>{fit();const m=$('msgs');m.scrollTop=m.scrollHeight},350));
+
 /* ---------- Lock ---------- */
-function lock(){if($('ned').classList.contains('on'))nclose();endCall(true);tabTo('chats');stop();me=null;msgs=[];peer={};sel=null;reply=null;editing=null;$('msgs').textContent='';$('in').value='';$('bar').classList.remove('on');$('lb').classList.remove('on');step=0;show('notes')}
+function lock(){$('chat').classList.remove('selmode');if($('ned').classList.contains('on'))nclose();endCall(true);tabTo('chats');stop();me=null;msgs=[];peer={};sel=null;reply=null;editing=null;$('msgs').textContent='';$('in').value='';$('bar').classList.remove('on');$('lb').classList.remove('on');step=0;show('notes')}
 $('lockbtn').onclick=lock;
-/* ---------- Decoy chat after unlock; real chat opens after 3 quick taps ---------- */
-let taps=[];
-function ftab(t){document.querySelectorAll('#ftabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));['chats','media','sett'].forEach(k=>$('f-'+k).classList.toggle('on',k===t))}
-function enter(){taps=[];ftab('chats');show('fake');arm()}
-document.querySelectorAll('#ftabs button').forEach(b=>b.onclick=()=>ftab(b.dataset.t));
-$('fake').addEventListener('pointerdown',()=>{const n=Date.now();taps=taps.filter(t=>n-t<1500);taps.push(n);if(taps.length>=3){taps=[];ftab('chats');openReal()}}); // 3 taps within 1.5 seconds anywhere on the fake screen
-$('fab').onclick=()=>toast('Cannot start a chat right now');
-$('fk').onclick=lock;
+function enter(){openReal()} // after unlock: straight to the chat
 /* ---------- Tabs, gallery, settings, timer dialog ---------- */
 let cm=0;
 function tabTo(t){$('chat').dataset.t=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='media')gal();if(t==='sett')prof()}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tabTo(b.dataset.t));
-function gal(){const g=$('gr');g.textContent='';const im=msgs.filter(m=>m.img);if(!im.length){g.textContent='No photos yet';return}im.forEach(m=>{const i=document.createElement('img');i.src=m.img;i.alt='Photo';i.onclick=()=>{$('lbi').src=m.img;$('lb').classList.add('on')};g.appendChild(i)})}
-function prof(){$('sp').textContent=$('nm').textContent;$('ss').textContent=$('st').textContent||'Offline'}
-$('s1').onclick=()=>$('enroll').click();$('s5').onclick=()=>enableNotif(false);
-$('s2').onclick=()=>{if(confirm('Change PIN? You will set a new one at next unlock.')){store.set('pin','');lock()}};
+function gal(){const g=$('gr');g.textContent='';if(priv){g.textContent='Privacy mode is on';return}const im=msgs.filter(m=>m.img&&!hid.includes(m.id));if(!im.length){g.textContent='No photos yet';return}im.forEach(m=>{const i=document.createElement('img');i.src=m.img;i.alt='Photo';i.onclick=()=>{$('lbi').src=m.img;$('lb').classList.add('on')};g.appendChild(i)})}
+function prof(){$('sp').textContent=$('nm').textContent;$('ss').textContent=($('st').textContent||'Offline')+'\nDevice ID: '+(me||'')}
+$('s5').onclick=()=>enableNotif(false);
 $('s3').onclick=lock;
-$('s4').onclick=async()=>{try{await fb.a.signOut()}catch(e){}ready=Promise.resolve(null);lock();toast('Signed out')};
-$('fp').onclick=()=>store.get('cred')?$('bio').click():$('enroll').click();
 $('tb').onclick=()=>$('td').classList.add('on');
 $('tc').onclick=()=>$('td').classList.remove('on');
 $('ts').onclick=()=>{const v=document.querySelector('input[name=tv]:checked').value;if(v==='c'){cm=parseFloat($('cm').value);if(!(cm>0))return toast('Enter minutes')}$('tm').value=v;$('td').classList.remove('on');$('tb').style.color=v==='0'?'':'#a78bfa';toast(v==='0'?'Timer off':'Timer set')};
